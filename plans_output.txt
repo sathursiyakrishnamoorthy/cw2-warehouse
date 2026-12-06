@@ -1,0 +1,51 @@
+===== RDD lineage: toDebugString() =====
+(3) PythonRDD[56] at collect at c:\dev\cw2-warehouse\phase1_lakehouse\plans.py:47 []
+ |  MapPartitionsRDD[32] at mapPartitions at PythonRDD.scala:160 []
+ |  ShuffledRDD[31] at partitionBy at NativeMethodAccessorImpl.java:0 []
+ +-(3) PairwiseRDD[30] at reduceByKey at c:\dev\cw2-warehouse\phase1_lakehouse\plans.py:32 []
+    |  PythonRDD[29] at reduceByKey at c:\dev\cw2-warehouse\phase1_lakehouse\plans.py:32 []
+    |  MapPartitionsRDD[28] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[27] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  SQLExecutionRDD[26] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[25] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[24] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  FileScanRDD[23] at javaToPython at NativeMethodAccessorImpl.java:0 []
+
+===== DataFrame: explain(extended=True) =====
+== Parsed Logical Plan ==
+'Aggregate ['category, 'src_Section_ID], ['category, 'src_Section_ID, count(1) AS count#146L]
++- Filter ((src_Stock_Capacity#55 > 0) AND ((cast(src_Current_Stock_Level#54 as double) / cast(src_Stock_Capacity#55 as double)) < 0.25))
+   +- Relation [src_Timestamp#48,src_Warehouse_ID#49,src_Section_ID#50,src_Shelf_ID#51,src_Product_ID#52,src_RFID_Tag_ID#53,src_Current_Stock_Level#54,src_Stock_Capacity#55,src_Temperature_C#56,src_Humidity_pct#57,src_Order_ID#58,src_Order_Quantity#59,src_Order_Fulfillment_Time_sec#60,src_Picking_Route_ID#61,src_Agent_ID#62,src_Transport_Delay_sec#63,src_Actual_Demand#64,src_Target#65,source_row_number#66L,ingest_timestamp#67,source_file#68,source_system#69,record_id#70,product_id#71,... 8 more fields] parquet
+
+== Analyzed Logical Plan ==
+category: string, src_Section_ID: string, count: bigint
+Aggregate [category#72, src_Section_ID#50], [category#72, src_Section_ID#50, count(1) AS count#146L]
++- Filter ((src_Stock_Capacity#55 > 0) AND ((cast(src_Current_Stock_Level#54 as double) / cast(src_Stock_Capacity#55 as double)) < 0.25))
+   +- Relation [src_Timestamp#48,src_Warehouse_ID#49,src_Section_ID#50,src_Shelf_ID#51,src_Product_ID#52,src_RFID_Tag_ID#53,src_Current_Stock_Level#54,src_Stock_Capacity#55,src_Temperature_C#56,src_Humidity_pct#57,src_Order_ID#58,src_Order_Quantity#59,src_Order_Fulfillment_Time_sec#60,src_Picking_Route_ID#61,src_Agent_ID#62,src_Transport_Delay_sec#63,src_Actual_Demand#64,src_Target#65,source_row_number#66L,ingest_timestamp#67,source_file#68,source_system#69,record_id#70,product_id#71,... 8 more fields] parquet
+
+== Optimized Logical Plan ==
+Aggregate [category#72, src_Section_ID#50], [category#72, src_Section_ID#50, count(1) AS count#146L]
++- Project [src_Section_ID#50, category#72]
+   +- Filter ((isnotnull(src_Stock_Capacity#55) AND isnotnull(src_Current_Stock_Level#54)) AND ((src_Stock_Capacity#55 > 0) AND ((cast(src_Current_Stock_Level#54 as double) / cast(src_Stock_Capacity#55 as double)) < 0.25)))
+      +- Relation [src_Timestamp#48,src_Warehouse_ID#49,src_Section_ID#50,src_Shelf_ID#51,src_Product_ID#52,src_RFID_Tag_ID#53,src_Current_Stock_Level#54,src_Stock_Capacity#55,src_Temperature_C#56,src_Humidity_pct#57,src_Order_ID#58,src_Order_Quantity#59,src_Order_Fulfillment_Time_sec#60,src_Picking_Route_ID#61,src_Agent_ID#62,src_Transport_Delay_sec#63,src_Actual_Demand#64,src_Target#65,source_row_number#66L,ingest_timestamp#67,source_file#68,source_system#69,record_id#70,product_id#71,... 8 more fields] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(2) HashAggregate(keys=[category#72, src_Section_ID#50], functions=[count(1)], output=[category#72, src_Section_ID#50, count#146L])
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 0
+         +- Exchange hashpartitioning(category#72, src_Section_ID#50, 200), ENSURE_REQUIREMENTS, [plan_id=236]
+            +- *(1) HashAggregate(keys=[category#72, src_Section_ID#50], functions=[partial_count(1)], output=[category#72, src_Section_ID#50, count#1187L])
+               +- *(1) Project [src_Section_ID#50, category#72]
+                  +- *(1) Filter (((isnotnull(src_Stock_Capacity#55) AND isnotnull(src_Current_Stock_Level#54)) AND (src_Stock_Capacity#55 > 0)) AND ((cast(src_Current_Stock_Level#54 as double) / cast(src_Stock_Capacity#55 as double)) < 0.25))
+                     +- *(1) ColumnarToRow
+                        +- FileScan parquet [src_Section_ID#50,src_Current_Stock_Level#54,src_Stock_Capacity#55,category#72] Batched: true, DataFilters: [isnotnull(src_Stock_Capacity#55), isnotnull(src_Current_Stock_Level#54), (src_Stock_Capacity#55 ..., Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[file:/C:/dev/cw2-warehouse/delta_silver], PartitionFilters: [], PushedFilters: [IsNotNull(src_Stock_Capacity), IsNotNull(src_Current_Stock_Level), GreaterThan(src_Stock_Capacit..., ReadSchema: struct<src_Section_ID:string,src_Current_Stock_Level:int,src_Stock_Capacity:int>
++- == Initial Plan ==
+   HashAggregate(keys=[category#72, src_Section_ID#50], functions=[count(1)], output=[category#72, src_Section_ID#50, count#146L])
+   +- Exchange hashpartitioning(category#72, src_Section_ID#50, 200), ENSURE_REQUIREMENTS, [plan_id=214]
+      +- HashAggregate(keys=[category#72, src_Section_ID#50], functions=[partial_count(1)], output=[category#72, src_Section_ID#50, count#1187L])
+         +- Project [src_Section_ID#50, category#72]
+            +- Filter (((isnotnull(src_Stock_Capacity#55) AND isnotnull(src_Current_Stock_Level#54)) AND (src_Stock_Capacity#55 > 0)) AND ((cast(src_Current_Stock_Level#54 as double) / cast(src_Stock_Capacity#55 as double)) < 0.25))
+               +- FileScan parquet [src_Section_ID#50,src_Current_Stock_Level#54,src_Stock_Capacity#55,category#72] Batched: true, DataFilters: [isnotnull(src_Stock_Capacity#55), isnotnull(src_Current_Stock_Level#54), (src_Stock_Capacity#55 ..., Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[file:/C:/dev/cw2-warehouse/delta_silver], PartitionFilters: [], PushedFilters: [IsNotNull(src_Stock_Capacity), IsNotNull(src_Current_Stock_Level), GreaterThan(src_Stock_Capacit..., ReadSchema: struct<src_Section_ID:string,src_Current_Stock_Level:int,src_Stock_Capacity:int>
+
