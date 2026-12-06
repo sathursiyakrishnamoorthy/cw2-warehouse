@@ -16,6 +16,7 @@ def get_spark(app_name="cw2"):
     builder = (
         SparkSession.builder.appName(app_name)
         .master("local[*]")
+        .config("spark.sql.session.timeZone", "UTC")
         .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
         .config("spark.sql.catalog.spark_catalog",
                 "org.apache.spark.sql.delta.catalog.DeltaCatalog")
