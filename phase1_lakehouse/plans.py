@@ -3,9 +3,9 @@ import time
 import statistics
 import contextlib
 from pyspark.sql import functions as F
-from spark_session import get_spark
+from spark_session import get_spark, lake_path
 
-SILVER_PATH = "delta_silver"
+SILVER_PATH = lake_path("silver")
 RUNS = 5
 
 spark = get_spark("plans")

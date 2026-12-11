@@ -1,8 +1,8 @@
 from pyspark.sql import functions as F
-from spark_session import get_spark
+from spark_session import get_spark, lake_path
 
 SOURCE_PATH = "data/raw/warehouse_iot_dataset.csv"
-BRONZE_PATH = "delta_bronze"
+BRONZE_PATH = lake_path("bronze")
 
 spark = get_spark("bronze")
 

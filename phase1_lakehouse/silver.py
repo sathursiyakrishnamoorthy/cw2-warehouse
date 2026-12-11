@@ -1,8 +1,8 @@
 from pyspark.sql import functions as F
-from spark_session import get_spark
+from spark_session import get_spark, lake_path
 
-BRONZE_PATH = "delta_bronze"
-SILVER_PATH = "delta_silver"
+BRONZE_PATH = lake_path("bronze")
+SILVER_PATH = lake_path("silver")
 
 spark = get_spark("silver")
 bronze = spark.read.format("delta").load(BRONZE_PATH)

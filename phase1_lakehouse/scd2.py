@@ -1,10 +1,10 @@
 import random
 from pyspark.sql import functions as F, Window
 from delta.tables import DeltaTable
-from spark_session import get_spark
+from spark_session import get_spark, lake_path
 
-SILVER_PATH = "delta_silver"
-DIM_PATH = "delta_dim_productstate"
+SILVER_PATH = lake_path("silver")
+DIM_PATH = lake_path("gold", "dim_productstate")
 SEED = 42
 CHANGE_TS = "2024-01-19 00:00:00"   # fixed, synthetic effective time
 MAX_PRODUCTS = 500                   # brief: up to 500 (or all if fewer)
