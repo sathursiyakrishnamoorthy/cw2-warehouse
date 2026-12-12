@@ -6,3 +6,5 @@ __pycache__/
 .ipynb_checkpoints/
 phase2_streaming/out/
 failed_events.jsonl
+adls_out.txt
+run_*.txt
