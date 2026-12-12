@@ -4,3 +4,5 @@ delta_*/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+phase2_streaming/out/
+failed_events.jsonl
