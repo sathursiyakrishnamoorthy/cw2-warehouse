@@ -1,6 +1,6 @@
 # CW2 Warehouse: 6DATA006W Big Data Analytics
 
-- Student ID: [your ID] | Terminal digit D0: 4 | Track: EVEN (Warehouse IoT)
+- Student ID: w2120524 | Terminal digit D0: 4 | Track: EVEN (Warehouse IoT)
 - Dataset: Warehouse IoT Multi-Source Operations Data
 - Publisher: colabsss
 - Link: [Kaggle URL] | Date accessed: [date] | Licence: [from Kaggle page]
