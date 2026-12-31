@@ -1,0 +1,13 @@
+name: Evaluate Phase 4
+on: [push]
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas pytest ruff
+      - run: ruff check --select E4,E7,E9,F phase4_mlops/
+      - run: python -m pytest phase4_mlops/ -v

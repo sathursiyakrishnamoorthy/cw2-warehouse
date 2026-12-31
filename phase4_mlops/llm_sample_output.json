@@ -1,0 +1,121 @@
+{
+  "model": "gpt-4.1-mini-2025-04-14",
+  "context": {
+    "warehouse": "W1",
+    "summary_context": "Warehouse W1: 10 latest records, 3 at risk. Mean stock 104.5 units, capacity 240.0 units, temperature 23.1 C, transport delay 64.9 seconds.",
+    "aggregates": {
+      "record_count": 10,
+      "at_risk_count": 3,
+      "mean_stock_units": 104.5,
+      "mean_capacity_units": 240.0,
+      "mean_temperature_c": 23.1,
+      "mean_transport_delay_sec": 64.9
+    },
+    "records": [
+      {
+        "product_id": "P174",
+        "stock_units": 120,
+        "capacity_units": 235,
+        "temperature_c": 22.43,
+        "transport_delay_sec": 50,
+        "at_risk": 0
+      },
+      {
+        "product_id": "P196",
+        "stock_units": 134,
+        "capacity_units": 206,
+        "temperature_c": 25.78,
+        "transport_delay_sec": 15,
+        "at_risk": 0
+      },
+      {
+        "product_id": "P140",
+        "stock_units": 196,
+        "capacity_units": 212,
+        "temperature_c": 25.06,
+        "transport_delay_sec": 101,
+        "at_risk": 0
+      },
+      {
+        "product_id": "P192",
+        "stock_units": 155,
+        "capacity_units": 236,
+        "temperature_c": 24.64,
+        "transport_delay_sec": 69,
+        "at_risk": 0
+      },
+      {
+        "product_id": "P144",
+        "stock_units": 42,
+        "capacity_units": 286,
+        "temperature_c": 25.5,
+        "transport_delay_sec": 99,
+        "at_risk": 1
+      },
+      {
+        "product_id": "P112",
+        "stock_units": 47,
+        "capacity_units": 174,
+        "temperature_c": 21.49,
+        "transport_delay_sec": 57,
+        "at_risk": 1
+      },
+      {
+        "product_id": "P146",
+        "stock_units": 67,
+        "capacity_units": 265,
+        "temperature_c": 22.41,
+        "transport_delay_sec": 45,
+        "at_risk": 0
+      },
+      {
+        "product_id": "P103",
+        "stock_units": 84,
+        "capacity_units": 299,
+        "temperature_c": 24.12,
+        "transport_delay_sec": 54,
+        "at_risk": 0
+      },
+      {
+        "product_id": "P188",
+        "stock_units": 6,
+        "capacity_units": 210,
+        "temperature_c": 21.11,
+        "transport_delay_sec": 92,
+        "at_risk": 1
+      },
+      {
+        "product_id": "P172",
+        "stock_units": 194,
+        "capacity_units": 277,
+        "temperature_c": 18.06,
+        "transport_delay_sec": 67,
+        "at_risk": 0
+      }
+    ]
+  },
+  "output": {
+    "key_findings": [
+      "Warehouse W1 has 10 recent records with 3 products marked as at risk.",
+      "Mean stock level is 104.5 units, which is less than half of the mean capacity of 240 units.",
+      "Temperatures vary between 18.06 C and 25.78 C, with a mean of 23.1 C.",
+      "Transport delays range from 15 to 101 seconds, with a mean delay of 64.9 seconds.",
+      "At risk products have relatively low stock units (6, 42, and 47 units) compared to their capacities."
+    ],
+    "evidence_fields": [
+      "record_count",
+      "at_risk_count",
+      "mean_stock_units",
+      "mean_capacity_units",
+      "mean_temperature_c",
+      "mean_transport_delay_sec",
+      "product_id",
+      "stock_units",
+      "capacity_units",
+      "temperature_c",
+      "transport_delay_sec",
+      "at_risk"
+    ],
+    "recommended_action": "Investigate the causes for the at risk status of products P144, P112, and P188, focusing on their low stock levels and transport delays. Consider optimizing stock replenishment and reducing transport delays to mitigate risk."
+  }
+}

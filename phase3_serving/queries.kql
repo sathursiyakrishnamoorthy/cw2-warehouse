@@ -1,0 +1,16 @@
+// Query 1: aggregation (units: stock in units, fulfilment time in seconds)
+WarehouseSilver
+| where isnotempty(product_id)
+| summarize records = count(), p95_stock_units = percentile(primary_metric, 95), mean_fulfilment_sec = avg(secondary_metric) by category
+| project category, records, p95_stock_units, mean_fulfilment_sec
+| order by category asc
+
+// Query 2: term search on the GENERATED summary_context
+WarehouseSilver
+| where summary_context has_any ("warehouse", "delay", "humidity")
+| summarize matches = count() by category
+
+// Query 3: time series by day (event_timestamp is the ORIGINAL dataset Timestamp, not replay time)
+WarehouseSilver
+| summarize events = count() by bin(event_timestamp, 1d), category
+| order by event_timestamp asc, category asc
